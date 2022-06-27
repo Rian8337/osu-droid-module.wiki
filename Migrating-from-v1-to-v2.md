@@ -51,7 +51,9 @@ Additionally, the method now expects two parameters as opposed to an object. The
 
 This method has been changed to return `void` instead of its instance.
 
-### `<MapInfo>.map` no longer returns a deep copy of the original `Beatmap` instance
+### `<MapInfo>.map` changes
+
+The `<MapInfo>.map` getter has been renamed to `<MapInfo>.beatmap`. Additionally, it no longer returns a deep copy of the original `Beatmap` instance.
 
 The use cases of a deep-cloned instance are rare, and it introduced an overhead. Users who expect the getter to return a deep-cloned instance must perform the deep clone operation by themselves using `Utils.deepCopy`.
 
