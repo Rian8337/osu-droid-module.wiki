@@ -397,7 +397,7 @@ This rework aims to solve that problem while buffing smaller circles as they inc
 
 The introduction of droid visual skill has solved numerous problems, however one problem that became noticeable is that using HR in some beatmaps can cause the final pp value to be lower than NM due to the skill being based mainly on note density. This is especially noticeable when a beatmap is set at OD 10 in NM.
 
-In beatmaps that specializes in low AR reading, this is reasonable, however it doesn't make sense for beatmaps that don't do so. Therefore, in order to help alleviate this problem, a small bonus is given for AR value between 9.5 and 10.
+In beatmaps that specialize in low AR reading, this is reasonable, however it doesn't make sense for beatmaps that don't do so. Therefore, in order to help alleviate this problem, a small bonus is given for AR value between 9.5 and 10.
 
 # Bug Fixes (`semver:patch`)
 
