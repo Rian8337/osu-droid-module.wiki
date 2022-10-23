@@ -10,7 +10,7 @@ This wiki page contains directions for upgrading from v2 to v3.
 
 The scale of hitobjects for osu!droid and osu!standard differs. This means that object stacked positions and radius can be off, especially in osu!droid.
 
-In difficulty calculation, the `Beatmap` class is deep-cloned, so this problem is not present. However, a concrete solution was yet to be provided for other use cases.
+In difficulty calculation, the `Beatmap` class is deep-cloned, so this problem is not present internally. However, a concrete solution was yet to be provided for other use cases.
 
 As such, the following changes have been made:
 
@@ -121,7 +121,7 @@ This class shares the same implementation as Math.NET Numerics.
 
 ### Error function calculators
 
-As a preparation for statistical accuracy pp, error function calculators have been added and can be accessed via the `ErrorFunction` class. Currently, only regular and inverse error functions are available.
+As a preparation for statistical accuracy pp, error function calculators have been added and can be accessed via the `ErrorFunction` class. Currently, only regular, complementary, and inverse error functions are available.
 
 ### Polynomial utilities
 
