@@ -1,12 +1,10 @@
-# **WARNING: Not finished.**
-
 This wiki page contains directions for upgrading from v2 to v3.
 
 # Breaking Changes (`semver:major`)
 
 ## osu-base
 
-### Hit-object related changes
+### `HitObject` changes
 
 The scale of hitobjects for osu!droid and osu!standard differs. This means that object stacked positions and radius can be off, especially in osu!droid.
 
@@ -43,6 +41,29 @@ The `banscore.php` and `rename.php` endpoints for osu!droid API has been removed
 ### `DifficultyControlPoint` constructor now requires a `generateTicks` property
 
 Due to a change introduced in osu!lazer, this property is now required. It will denote whether sliders should generate ticks when under the effect of this control point.
+
+### `<BeatmapHitObjects>.add()` only accepts `Circle`s, `Slider`s, and `Spinner`s
+
+To avoid adding incorrect hitobjects such as a `SliderTick` or `SliderRepeat`, the parameter type has been changed to `(Circle | Slider | Spinner)[]`.
+
+### `<BeatmapHitObjects>.removeAt()` now returns `Circle | Slider | Spinner` as opposed to `HitObject`
+
+Following the change above, it only makes sense to also change the return type of this method.
+
+### Renamed enums
+
+The following enums have been renamed to match naming conventions:
+
+- `modes` --> `Modes`
+- `objectTypes` --> `ObjectTypes`
+- `rankedStatus` --> `RankedStatus`
+  - `GRAVEYARD` --> `graveyard`
+  - `WIP` --> `wip`
+  - `PENDING` --> `pending`
+  - `RANKED` --> `ranked`
+  - `APPROVED` --> `approved`
+  - `QUALIFIED` --> `qualified`
+  - `LOVED` --> `loved`
 
 ## osu-difficulty-calculator
 
@@ -101,6 +122,20 @@ Here is an example:
 
 With the changes to the `Mod` class in the base library, `<ReplayData>.convertedMods`'s type has been changed to `(Mod & IModApplicableToDroid)[]`.
 
+### Renamed enums
+
+Enums have been renamed to match naming conventions:
+
+- `movementType` --> `MovementType`
+  - `DOWN` --> `down`
+  - `MOVE` --> `move`
+  - `UP` --> `up`
+- `hitResult` --> `HitResult`
+  - `RESULT_0` --> `miss`
+  - `RESULT_50` --> `meh`
+  - `RESULT_100` --> `good`
+  - `RESULT_300` --> `great`
+
 # Additions and Changes (`semver:minor`)
 
 ## osu-base
@@ -127,6 +162,54 @@ As a preparation for statistical accuracy pp, error function calculators have be
 
 To support the implementation of error function calculators, a `Polynomial` utility class has been added. Currently, its only use case is to calculate polynomials.
 
+### Increased performance when inserting a new hitobject or timing point
+
+Since the array is already sorted, binary search can be used as opposed to linear search, improving runtime complexity.
+
+### `<BeatmapControlPoints>.clear()` and `<ControlPointManager>.clear()`
+
+Use the first method to remove *all* timing points and the second method to remove all specific timing points (i.e. timing points).
+
+## osu-difficulty-calculator
+
+### `<DroidPerformanceCalculator>.applyTapPenalty()`
+
+This method allows `DroidPerformanceCalculator`s to apply a dynamic tap penalty without having to recalculate everything.
+
+## osu-rebalance-difficulty-calculator
+
+### `<DroidPerformanceCalculator>.applyTapPenalty()`
+
+This method allows `DroidPerformanceCalculator`s to apply a dynamic tap penalty without having to recalculate everything.
+
+### TD star rating
+
+Port of osu!standard difficulty calculation change.
+
+### FL end position fix
+
+Port of osu!standard difficulty calculation change.
+
+### Tap acc scaling for aim in droid pp
+
+As aiming in osu!droid is similar to that of tapping (unless the player uses the drag playstyle), accuracy is now scaled equally to the way it is for tap.
+
+The previous scaling is a constant linear multiplication towards the aim pp value regardless of OD. The new scaling varies based on the OD, with lower ODs having a harsher scaling.
+
+### Nerf doubletappable doubles in osu!droid rhythm skill
+
+In-line with the change in osu!droid tap skill.
+
+## osu-droid-utilities
+
+### `<Score>.oldStatistics`
+
+This new property indicates whether the score was set in version 1.6.7 or lower of the game. Useful when wanting to calculate a beatmap's statistics with `MapStats` as you don't need to analyze the replay anymore.
+
+### Use built-in crypto API as opposed to third-party library
+
+This gives a significantly smaller size when the module is installed.
+
 # Bug Fixes (`semver:patch`)
 
 ## osu-base
@@ -137,6 +220,12 @@ The alpha component of the class is now compared as well.
 
 ### Fixed storyboard elements displaying too late
 
-This is due to incorrect start time allowances.
+This is due to incorrect start time allowances. Port of osu!lazer fix.
 
 ### Fixed storyboard animation starting at an incorrect time
+
+Port of osu!lazer fix.
+
+### Fixed beatmap maximum score calculation taking more slider ticks than it should
+
+This resulted in more score value than it should be.
