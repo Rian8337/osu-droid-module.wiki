@@ -31,12 +31,12 @@ The `Mod` class has received a few changes, namely:
 
 With the changes to the `Mod` class, the `ModUtil` class has also been changed to account for those changes, namely:
 
-- `ModUtil.droidStringToMods` now return `(Mod & IModApplicableToDroid)[]`, which exposes osu!droid-related properties.
-- `ModUtil.pcModbitsToMods` now return `(Mod & IModApplicableToOsu)[]`, which exposes osu!standard-related properties.
+- `ModUtil.droidStringToMods` now returns `(Mod & IModApplicableToDroid)[]`, which exposes osu!droid-related properties.
+- `ModUtil.pcModbitsToMods` now returns `(Mod & IModApplicableToOsu)[]`, which exposes osu!standard-related properties.
 
 ### Removed non-existent osu!droid API endpoints
 
-The `banscore.php` and `rename.php` endpoints for osu!droid API has been removed. Use `user_wipe.php` and `user_rename.php` respectively instead.
+The `banscore.php` and `rename.php` endpoints for osu!droid API have been removed. Use `user_wipe.php` and `user_rename.php` respectively instead.
 
 ### `DifficultyControlPoint` constructor now requires a `generateTicks` property
 
@@ -168,7 +168,7 @@ Since the array is already sorted, binary search can be used as opposed to linea
 
 ### `<BeatmapControlPoints>.clear()` and `<ControlPointManager>.clear()`
 
-Use the first method to remove *all* timing points and the second method to remove all specific timing points (i.e. timing points).
+Use the first method to remove *all* timing points and the second method to remove all specific timing points (i.e. difficulty timing points).
 
 ## osu-difficulty-calculator
 
