@@ -50,6 +50,10 @@ To avoid adding incorrect hitobjects such as a `SliderTick` or `SliderRepeat`, t
 
 Following the change above, it only makes sense to also change the return type of this method.
 
+### `<Slider>.nestedHitObjects` can only contain `SliderHead`s, `SliderTick`s, `SliderRepeat`s, and `SliderTail`s
+
+This is another type-safety improvement on top of the changes above.
+
 ### Renamed enums
 
 The following enums have been renamed to match naming conventions:
