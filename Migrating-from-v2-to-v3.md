@@ -233,3 +233,13 @@ Port of osu!lazer fix.
 ### Fixed beatmap maximum score calculation taking more slider ticks than it should
 
 This resulted in more score value than it should be.
+
+## osu-droid-replay-analyzer
+
+### Fixed hit error calculation when slider breaks are present
+
+The accuracy of sliders is set to (50 hit window)ms + 13ms if their head was not hit:
+
+https://github.com/osudroid/osu-droid/blob/6306c68e3ffaf671eac794bf45cc95c0f3313a82/src/ru/nsu/ccfit/zuev/osu/game/Slider.java#L821
+
+In such cases, the slider should be skipped, however they weren't.
