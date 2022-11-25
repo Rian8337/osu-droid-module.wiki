@@ -71,11 +71,31 @@ The following enums have been renamed to match naming conventions:
 
 ## osu-difficulty-calculator
 
+### Difficulty attributes revamp
+
+Previously, it was not convenient to calculate difficulty and performance in the osu! way (that is caching the result of difficulty calculation in the form of difficulty attributes for use in performance calculation later). To support this, `PerformanceCalculator`s now accept a `DifficultyAttributes` object instead of a whole `DifficultyCalculator` instance.
+
+```diff
+const rating = new OsuDifficultyCalculator(beatmap).calculate();
+- const performance = new OsuPerforanceCalculator(rating).calculate();
++ const performance = new OsuPerformanceCalculator(rating.attributes).calculate();
+```
+
 ### Removed `stats` from `PerformanceCalculationOptions`
 
 Passing `stats` to `<PerformanceCalculator>.calculate` is no longer supported. Pass it in `<DifficultyCalculator>.calculate` instead.
 
 ## osu-rebalance-difficulty-calculator
+
+### Difficulty attributes revamp
+
+Previously, it was not convenient to calculate difficulty and performance in the osu! way (that is caching the result of difficulty calculation in the form of difficulty attributes for use in performance calculation later). To support this, `PerformanceCalculator`s now accept a `DifficultyAttributes` object instead of a whole `DifficultyCalculator` instance.
+
+```diff
+const rating = new OsuDifficultyCalculator(beatmap).calculate();
+- const performance = new OsuPerforanceCalculator(rating).calculate();
++ const performance = new OsuPerformanceCalculator(rating.attributes).calculate();
+```
 
 ### Removed `stats` from `PerformanceCalculationOptions`
 
