@@ -204,6 +204,12 @@ The previous scaling is a constant linear multiplication towards the aim pp valu
 
 In-line with the change in osu!droid tap skill.
 
+### Consider Hidden mechanic for osu!droid
+
+The Hidden mod in osu!droid works differently compared to osu!standard. For one, objects fade out 5% slower in osu!droid than osu!standard. As such, this difference has been accounted for when calculating object opacity with the Hidden mod enabled.
+
+This change will affect all scores with the Hidden mod.
+
 ## osu-droid-utilities
 
 ### `<Score>.oldStatistics`
