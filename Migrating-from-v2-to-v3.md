@@ -85,6 +85,10 @@ const rating = new OsuDifficultyCalculator(beatmap).calculate();
 
 Passing `stats` to `<PerformanceCalculator>.calculate` is no longer supported. Pass it in `<DifficultyCalculator>.calculate` instead.
 
+### `<DifficultyHitObject>.opacityAt` now requires a `mode` parameter
+
+Due to differences in how the Hidden mod works between osu!droid and osu!standard, this method now requires a gamemode parameter in order to calculate an object's opacity at a given time properly.
+
 ## osu-rebalance-difficulty-calculator
 
 ### Difficulty attributes revamp
@@ -100,6 +104,10 @@ const rating = new OsuDifficultyCalculator(beatmap).calculate();
 ### Removed `stats` from `PerformanceCalculationOptions`
 
 Passing `stats` to `<PerformanceCalculator>.calculate` is no longer supported. Pass it in `<DifficultyCalculator>.calculate` instead.
+
+### `<DifficultyHitObject>.opacityAt` now requires a `mode` parameter
+
+Due to differences in how the Hidden mod works between osu!droid and osu!standard, this method now requires a gamemode parameter in order to calculate an object's opacity at a given time properly.
 
 ## osu-droid-utilities
 
