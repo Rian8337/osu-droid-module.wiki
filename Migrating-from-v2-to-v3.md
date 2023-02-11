@@ -168,6 +168,10 @@ Enums have been renamed to match naming conventions:
   - `RESULT_100` --> `good`
   - `RESULT_300` --> `great`
 
+### Two hand detection overhaul
+
+The two-hand detection was completely overhauled. It now uses an entirely different algorithm underneath and the `check()` method returns an object indicating the amount of two-handed note count and whether the score is assumed to be two-handed.
+
 # Additions and Changes (`semver:minor`)
 
 ## osu-base
@@ -208,35 +212,27 @@ Use the first method to remove *all* timing points and the second method to remo
 
 This method allows `DroidPerformanceCalculator`s to apply a dynamic tap penalty without having to recalculate everything.
 
+### `<DroidPerformanceCalculator>.applyAimSliderCheesePenalty()`, `<DroidPerformanceCalculator>.applyFlashlightSliderCheesePenalty()`, and `<DroidPerformanceCalculator>.applyVisualSliderCheesePenalty()`
+
+These methods allow `DroidPerformanceCalculator`s to apply a dynamic aim, flashlight, and visual slider cheese penalty without having to recalculate everything.
+
+### Changes to osu!droid difficulty and performance algorithm
+
+Feel free to read them [here](https://docs.google.com/document/d/16mLH0FKrl4fyaUU4MQQXzkDmFXj4CtaNUE1bpke97Gw/edit?usp=sharing) and [here](https://docs.google.com/document/d/1mFSYrZPGhTxr3DPGUNHPcAoIlrQS77l3FhZJsajer38/edit?usp=sharing).
+
 ## osu-rebalance-difficulty-calculator
 
 ### `<DroidPerformanceCalculator>.applyTapPenalty()`
 
 This method allows `DroidPerformanceCalculator`s to apply a dynamic tap penalty without having to recalculate everything.
 
-### TD star rating
+### `<DroidPerformanceCalculator>.applyAimSliderCheesePenalty()`, `<DroidPerformanceCalculator>.applyFlashlightSliderCheesePenalty()`, and `<DroidPerformanceCalculator>.applyVisualSliderCheesePenalty()`
 
-Port of osu!standard difficulty calculation change.
+These methods allow `DroidPerformanceCalculator`s to apply a dynamic aim, flashlight, and visual slider cheese penalty without having to recalculate everything.
 
-### FL end position fix
+### Changes to osu!droid difficulty and performance algorithm
 
-Port of osu!standard difficulty calculation change.
-
-### Tap acc scaling for aim in droid pp
-
-As aiming in osu!droid is similar to that of tapping (unless the player uses the drag playstyle), accuracy is now scaled equally to the way it is for tap.
-
-The previous scaling is a constant linear multiplication towards the aim pp value regardless of OD. The new scaling varies based on the OD, with lower ODs having a harsher scaling.
-
-### Nerf doubletappable doubles in osu!droid rhythm skill
-
-In-line with the change in osu!droid tap skill.
-
-### Consider Hidden mechanic for osu!droid
-
-The Hidden mod in osu!droid works differently compared to osu!standard. For one, objects fade out 5% slower in osu!droid than osu!standard. As such, this difference has been accounted for when calculating object opacity with the Hidden mod enabled.
-
-This change will affect all scores with the Hidden mod.
+Feel free to read them [here](https://docs.google.com/document/d/16mLH0FKrl4fyaUU4MQQXzkDmFXj4CtaNUE1bpke97Gw/edit?usp=sharing) and [here](https://docs.google.com/document/d/1mFSYrZPGhTxr3DPGUNHPcAoIlrQS77l3FhZJsajer38/edit?usp=sharing).
 
 ## osu-droid-utilities
 
@@ -248,9 +244,19 @@ This new property indicates whether the score was set in version 1.6.7 or lower 
 
 This gives a significantly smaller size when the module is installed.
 
+## osu-droid-replay-analyzer
+
+### Slider cheese checker
+
+This is another checker that lets you check whether a score has cheesed relevant sliders. The `check()` method returns an object that denotes the aim, flashlight, and visual penalty to be applied to `DroidPerformanceCalculator`s.
+
 # Bug Fixes (`semver:patch`)
 
 ## osu-base
+
+### Fixed stack positions of `HitObject`s for osu!droid
+
+After some investigation, it turns out the stack multiplier for osu!droid is -4 as opposed to -6.4.
 
 ### `RGBColor` equality fix
 
@@ -272,7 +278,7 @@ This resulted in more score value than it should be.
 
 ### Fixed hit error calculation when slider breaks are present
 
-The accuracy of sliders is set to (50 hit window)ms + 13ms if their head was not hit:
+The accuracy of sliders is set to `floor(50 hit window)ms + 13ms` if their head was not hit:
 
 https://github.com/osudroid/osu-droid/blob/6306c68e3ffaf671eac794bf45cc95c0f3313a82/src/ru/nsu/ccfit/zuev/osu/game/Slider.java#L821
 
