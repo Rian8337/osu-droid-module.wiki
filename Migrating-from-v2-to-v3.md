@@ -77,7 +77,7 @@ Previously, it was not convenient to calculate difficulty and performance in the
 
 ```diff
 const rating = new OsuDifficultyCalculator(beatmap).calculate();
-- const performance = new OsuPerforanceCalculator(rating).calculate();
+- const performance = new OsuPerformanceCalculator(rating).calculate();
 + const performance = new OsuPerformanceCalculator(rating.attributes).calculate();
 ```
 
@@ -97,7 +97,7 @@ Previously, it was not convenient to calculate difficulty and performance in the
 
 ```diff
 const rating = new OsuDifficultyCalculator(beatmap).calculate();
-- const performance = new OsuPerforanceCalculator(rating).calculate();
+- const performance = new OsuPerformanceCalculator(rating).calculate();
 + const performance = new OsuPerformanceCalculator(rating.attributes).calculate();
 ```
 
