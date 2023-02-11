@@ -274,6 +274,18 @@ Port of osu!lazer fix.
 
 This resulted in more score value than it should be.
 
+## osu-difficulty-calculator
+
+### Fixed accuracy in performance calculation capable of reaching a negative number
+
+It *is* possible to define a negative `n300` count, in which case the resulting number will be negative.
+
+## osu-rebalance-difficulty-calculator
+
+### Fixed accuracy in performance calculation capable of reaching a negative number
+
+It *is* possible to define a negative `n300` count, in which case the resulting number will be negative.
+
 ## osu-droid-replay-analyzer
 
 ### Fixed hit error calculation when slider breaks are present
